@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f0e7">
+<title>InkNest | Handwriting Services</title>
+<style>
+:root{--paper:#f5f0e7;--cream:#fffdf8;--ink:#39352d;--muted:#777064;--sage:#7c866f;--line:#e7dfd1;--accent:#b38a62}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit}.wrap{width:min(1080px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:1.25rem;letter-spacing:.3px}.mark{width:42px;height:42px;border-radius:14px;background:#e6ddcc;display:grid;place-items:center;font-size:23px}.nav a{text-decoration:none;font-size:.92rem;color:var(--muted);margin-left:18px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:54px 0 60px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.72rem;color:var(--sage);font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(2.7rem,6vw,4.7rem);line-height:1.03;letter-spacing:-1.8px;margin:14px 0}.hero p{color:var(--muted);max-width:510px;font-size:1.06rem}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--ink);color:white;text-decoration:none;padding:13px 22px;font-weight:700;cursor:pointer}.btn.secondary{background:#e8dfd0;color:var(--ink)}.hero-art{min-height:330px;border-radius:28px;background:linear-gradient(145deg,#e5dac7,#c8c0a9);padding:28px;display:flex;align-items:center;justify-content:center;overflow:hidden}.paper{background:#fffdf7;width:82%;min-height:260px;padding:28px 25px;box-shadow:0 20px 40px #61543b26;transform:rotate(3deg);border-radius:5px;font-family:Georgia,serif;color:#4b5146}.paper .script{font-style:italic;font-size:1.3rem;line-height:1.8}.paper small{color:#8c816e}
+section{padding:45px 0}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font: bold 2.1rem Georgia,serif;margin:5px}.section-head p{color:var(--muted);margin:4px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--cream);border:1px solid var(--line);border-radius:19px;padding:23px}.card .num{font:2rem Georgia,serif;color:var(--accent)}.card h3{margin:8px 0 3px}.card p{color:var(--muted);font-size:.92rem;margin:0}.price{font-size:1.65rem;font-weight:800;margin-top:17px}.price small{font-size:.8rem;font-weight:500;color:var(--muted)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info div{padding:18px;border-radius:15px;background:#ebe5d9}.info b{display:block;margin-bottom:4px}.info span{font-size:.9rem;color:var(--muted)}
+.order-grid{display:grid;grid-template-columns:1fr .8fr;gap:24px;align-items:start}.panel{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:25px}.panel h3{font: bold 1.45rem Georgia,serif;margin:0 0 18px}.field{margin-bottom:14px}.field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #dcd3c5;border-radius:11px;background:#fffefa;font:inherit;color:var(--ink)}.field textarea{min-height:85px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:.78rem;color:var(--muted);margin-top:5px}.check{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;color:var(--muted)}.summary{position:sticky;top:18px}.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}.total{font-size:1.35rem;font-weight:800;padding-top:15px}.notice{background:#f1eadc;border-radius:12px;padding:12px;font-size:.82rem;color:#625747;margin:15px 0}.status{margin-top:12px;font-size:.9rem}.status.error{color:#a23d32}.status.ok{color:#426b4c}.footer{padding:30px 0 45px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;text-align:center}.footer strong{color:var(--ink)}
+@media(max-width:760px){.hero,.order-grid{grid-template-columns:1fr}.hero{padding-top:30px}.hero-art{min-height:270px}.cards,.info{grid-template-columns:1fr}.nav nav{display:none}.summary{position:static}.two{grid-template-columns:1fr}}
+</style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<header class="wrap nav">
+  <div class="brand"><div class="mark">✒</div><span>InkNest</span></div>
+  <nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#order">Place an order</a></nav>
+</header>
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">Handwriting services for students</div>
+    <h1>Your work,<br>beautifully handwritten.</h1>
+    <p>Neat, careful handwriting for assignments and study notes. Share your instructions online and receive your completed work digitally or by physical delivery.</p>
+    <a class="btn" href="#order">Place your order&nbsp; →</a>
+    <a class="btn secondary" href="#services" style="margin-left:7px">View prices</a>
+  </div>
+  <div class="hero-art"><div class="paper"><small>INKNEST · STUDY NOTES</small><div class="script">Good notes make<br>learning clearer.<br><br>One page at a time,<br>written with care.</div><small>— InkNest</small></div></div>
+</div>
+<section id="services"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Simple pricing</div><h2>Choose your writing service</h2><p>Rates are calculated per page.</p></div>
+  <div class="cards">
+    <article class="card"><div class="num">01</div><h3>Normal Handwriting</h3><p>Clear, neat handwriting for general writing work.</p><div class="price">₹15 <small>/ page</small></div></article>
+    <article class="card"><div class="num">02</div><h3>Assignment Writing</h3><p>Organised assignment presentation with headings and clean layout.</p><div class="price">₹17 <small>/ page</small></div></article>
+    <article class="card"><div class="num">03</div><h3>Detailed Notes</h3><p>Structured, detailed study notes for easier revision.</p><div class="price">₹20 <small>/ page</small></div></article>
+  </div>
+</div></section>
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Easy online ordering</div><h2>How InkNest works</h2></div>
+  <div class="info">
+    <div><b>1. Share your work</b><span>Choose a service, add instructions and upload your reference file.</span></div>
+    <div><b>2. Confirm and pay</b><span>Review the estimate and pay securely through Razorpay.</span></div>
+    <div><b>3. Receive your order</b><span>Get a PDF by email/your agreed channel or arrange physical delivery.</span></div>
+  </div>
+</div></section>
+<section id="order"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Start here</div><h2>Place an order</h2><p>Complete the details below. You can review the price before payment.</p></div>
+  <div class="order-grid">
+    <form class="panel" id="orderForm">
+      <h3>Your order details</h3>
+      <div class="two">
+        <div class="field"><label for="name">Your name *</label><input id="name" required maxlength="80" placeholder="Full name"></div>
+        <div class="field"><label for="phone">Phone / WhatsApp *</label><input id="phone" required maxlength="20" placeholder="Contact number"></div>
+      </div>
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com"></div>
+      <div class="two">
+        <div class="field"><label for="service">Service *</label><select id="service"><option value="normal">Normal handwriting — ₹15/page</option><option value="assignment">Assignment writing — ₹17/page</option><option value="notes">Detailed notes — ₹20/page</option></select></div>
+        <div class="field"><label for="pages">Number of pages *</label><input id="pages" type="number" min="1" max="500" value="1" required></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="subject">Subject</label><input id="subject" placeholder="e.g. Physics"></div>
+        <div class="field"><label for="delivery">Delivery method *</label><select id="delivery"><option value="pdf">PDF delivery — Free</option><option value="physical">Physical delivery — shipping extra</option></select></div>
+      </div>
+      <div class="field" id="addressWrap" hidden><label for="address">Delivery address *</label><textarea id="address" placeholder="Full address with PIN code"></textarea><div class="hint">Physical shipping cost will be confirmed separately before dispatch.</div></div>
+      <div class="field"><label for="file">Upload instructions / reference (PDF, image, DOC)</label><input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"><div class="hint">Maximum file size: 10 MB. Please upload only material you have permission to share.</div></div>
+      <div class="field"><label for="instructions">Additional instructions</label><textarea id="instructions" placeholder="Mention handwriting preference, deadline, page layout, etc."></textarea></div>
+      <label class="check"><input type="checkbox" id="agree" required><span>I have checked my details and understand that the displayed amount excludes physical shipping charges, if applicable.</span></label>
+      <button class="btn" id="payBtn" type="submit" style="width:100%;margin-top:18px">Continue to secure payment</button>
+      <div id="status" class="status" role="status"></div>
+    </form>
+    <aside class="panel summary">
+      <h3>Price summary</h3>
+      <div class="line"><span>Service rate</span><b id="rate">₹15 / page</b></div>
+      <div class="line"><span>Pages</span><b id="pageCount">1</b></div>
+      <div class="line"><span>Writing subtotal</span><b id="subtotal">₹15</b></div>
+      <div class="line"><span>PDF delivery</span><b id="pdfFee">Free</b></div>
+      <div class="line"><span>Physical shipping</span><b id="shipping">Quoted separately</b></div>
+      <div class="line total"><span>Pay now</span><span id="total">₹15</span></div>
+      <div class="notice">Physics work may require additional delivery charges. Any extra charge will be discussed and approved before payment. Physical shipping is not included in this estimate.</div>
+      <p class="hint">Payments are processed by Razorpay. Your order is submitted only after payment verification by the website server.</p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><strong>InkNest</strong> · A little writing, a lot of care.<br>Online handwriting and notes service.</div></footer>
+<script>
+const rates={normal:15,assignment:17,notes:20};
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+function update(){
+ const service=$('service').value, pages=Math.max(1,Math.min(500,parseInt($('pages').value)||1));
+ const rate=rates[service], total=rate*pages;
+ $('rate').textContent=money(rate)+' / page';$('pageCount').textContent=pages;
+ $('subtotal').textContent=money(total);$('total').textContent=money(total);
+ const physical=$('delivery').value==='physical';
+ $('shipping').textContent=physical?'Quoted separately':'—';
+ $('addressWrap').hidden=!physical;$('address').required=physical;
+}
+['service','pages','delivery'].forEach(id=>$(id).addEventListener('input',update));
+update();
+$('orderForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=$('status'),btn=$('payBtn');
+ const file=$('file').files[0];
+ if(file && file.size>10*1024*1024){status.className='status error';status.textContent='Please upload a file smaller than 10 MB.';return;}
+ const order={
+  name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),
+  service:$('service').value,pages:Number($('pages').value),subject:$('subject').value.trim(),
+  delivery:$('delivery').value,address:$('address').value.trim(),
+  instructions:$('instructions').value.trim()
+ };
+ if(!order.name||!order.phone||!$('agree').checked){status.className='status error';status.textContent='Please complete required fields and accept the order terms.';return;}
+ btn.disabled=true;btn.textContent='Preparing secure checkout…';status.className='status';status.textContent='';
+ try{
+  const fd=new FormData();fd.append('order',JSON.stringify(order));if(file)fd.append('reference',file);
+  const create=await fetch('/api/create-order',{method:'POST',body:fd});
+  const data=await create.json();if(!create.ok)throw new Error(data.error||'Could not create order.');
+  const options={key:data.keyId,amount:data.amount,currency:data.currency, name:'InkNest',
+   description:`${order.service} · ${order.pages} page(s)`,order_id:data.razorpayOrderId,
+   prefill:{name:order.name,email:order.email,contact:order.phone},
+   notes:{inknest_order_id:data.orderId},
+   handler:async function(response){
+    try{
+     const verify=await fetch('/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...response,orderId:data.orderId})});
+     const result=await verify.json();if(!verify.ok)throw new Error(result.error||'Payment verification failed.');
+     status.className='status ok';status.textContent='Payment verified. Your order reference is '+data.orderId+'. InkNest will contact you to confirm the delivery details.';
+     $('orderForm').reset();update();
+    }catch(err){status.className='status error';status.textContent=err.message+' Please contact InkNest with your payment receipt.';}
+    btn.disabled=false;btn.textContent='Continue to secure payment';
+   },
+   modal:{ondismiss:function(){btn.disabled=false;btn.textContent='Continue to secure payment';status.textContent='Checkout closed. Your order has not been confirmed.';}}
+  };
+  const rzp=new Razorpay(options);rzp.on('payment.failed',function(resp){status.className='status error';status.textContent=resp.error.description||'Payment failed. Please try again.';btn.disabled=false;btn.textContent='Continue to secure payment';});rzp.open();
+ }catch(err){status.className='status error';status.textContent=err.message;btn.disabled=false;btn.textContent='Continue to secure payment';}
+});
+</script>
+</body></html>
